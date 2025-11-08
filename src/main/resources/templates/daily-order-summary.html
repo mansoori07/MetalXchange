@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Daily Order Summary</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; color: #333; }
+        h2 { color: #2c3e50; }
+        h3 { margin-top: 40px; color: #34495e; }
+        p, span { font-size: 16px; margin: 5px 0; }
+        .summary-total { font-weight: bold; font-size: 18px; margin-bottom: 30px; }
+        .user-info { margin: 10px 0 20px 0; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        tfoot td { font-weight: bold; background-color: #f9f9f9; }
+        hr { margin: 40px 0; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<h2>Order Summary</h2>
+<p class="summary-total">The total amount of purchase today: $<span th:text="${grandTotal}">0</span></p>
+
+<!-- Loop through each order -->
+<div th:each="order : ${orders}">
+
+    <h3>Order for: <span th:text="${order.user.name}">User Name</span></h3>
+
+    <div class="user-info">
+        <p><strong>Email:</strong> <span th:text="${order.user.email}">Email</span></p>
+        <p><strong>Phone:</strong> <span th:text="${order.user.phone}">Phone</span></p>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price ($)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${order.orderItems}">
+            <td th:text="${item.product.name}">Product</td>
+            <td th:text="${item.product.category}">Category</td>
+            <td th:text="${item.quantity}">1</td>
+            <td th:text="${item.price}">1000</td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+            <td colspan="3">Total</td>
+            <td th:text="${order.totalAmount}">$0</td>
+        </tr>
+        </tfoot>
+    </table>
+
+    <hr />
+</div>
+
+</body>
+</html>

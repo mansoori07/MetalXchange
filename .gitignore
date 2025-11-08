@@ -1,0 +1,4 @@
+ECHO is on.
+src/main/resources/application.yml
+target/
+.idea/
